@@ -7,9 +7,8 @@ run_path = Path(config["run_path"])
 
 #### inputs
 genome_dir = Path("genome/")
-runname = config.get("run_name","idt-design")
-output_idt_design_primers = runname + "_primer.xlsx"
-output_idt_design_probes = runname + "_probe.xlsx"
+runname = config.get("run_path","idt-design")
+output_idt_design_order = runname + "_idt.xlsx"
 
 ### OPTIONAL
 if config.get("strain_type", None) is not None:
@@ -39,8 +38,7 @@ ALLGENOMES.extend(list(glob.glob(str(concat_dir) + "/*.fasta")))
 
 rule all:
     input:
-        run_path / output_idt_design_primers,
-        run_path / output_idt_design_probes,
+        run_path / output_idt_design_order,
 #        run_path / "top10_per_genome.csv"
 
 rule aggregate:
@@ -307,8 +305,7 @@ rule create_idt_order:
     conda:
         "/n/groups/springer/amogh/conda/primer3/"
     output:
-        primer=run_path / output_idt_design_primers,
-        probe=run_path / output_idt_design_probes
+        order=run_path / output_idt_design_order,
     params:
         prefixdetails=config["strain_type"],
         runname = config["run_path"]
